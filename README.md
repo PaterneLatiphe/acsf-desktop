@@ -1,54 +1,49 @@
 # ACSF Desktop
 
-Application de suivi des personnes accompagnées par **ACSF-AFRIQUE SARL**.
-Electron + React + TypeScript, base SQLite embarquée (sql.js), fonctionnement hors ligne.
+ACSF Desktop est une application de bureau destinée au suivi des personnes accompagnées par **ACSF-AFRIQUE SARL**.
+
+Elle fonctionne hors ligne. Les données sont conservées dans une base SQLite locale sur l'ordinateur ; l'application ne les envoie pas vers un serveur.
+
+## Ce que permet l'application
+
+- Gérer les dossiers et les informations des personnes accompagnées.
+- Consulter les volets de suivi Éducation, Santé, Social et Spiritualité.
+- Organiser les rendez-vous selon les règles de proposition et de validation de l'agence et du client.
+- Consulter le catalogue des prestations.
+- Produire des exports Excel : listes, carnets de suivi et rapports.
+
+Les règles détaillées des rendez-vous, des offres et des rapports sont documentées dans les fichiers `REGLES-RDV.md`, `OFFRES.md` et `RAPPORTS.md`.
+
+## Technologies
+
+Electron, React, TypeScript et SQLite via sql.js.
 
 ## Prérequis
 
-- Node.js 20+
-- npm
+- Node.js 20 ou version ultérieure ;
+- npm.
 
-## Installation
+## Installation et lancement
 
 ```bash
 npm install
+npm run verify
+npm run build
+npm run electron
 ```
 
-## Développement
+Pour le développement avec Vite :
 
 ```bash
-npm run dev        # Vite, http://localhost:5180
-npm run verify     # vérification TypeScript
-npm run build      # build de production dans dist/
-npm run electron   # lance l'application Electron avec dist/
+npm run dev
 ```
 
-L'ordre à respecter avant de lancer Electron : `npm run verify`, puis `npm run build`.
+## Stockage et exports
 
-## Données
+La base est enregistrée dans le répertoire `userData` d'Electron, sous le nom `acsf-db.bin`. Une copie de secours est également conservée.
 
-La base est stockée dans le répertoire `userData` d'Electron (`acsf-db.bin`), avec une
-copie de secours `acsf-db.bin.bak`. Aucune donnée n'est envoyée sur un serveur.
+Les exports sont produits au format `.xlsx`. Dans l'application Electron, une boîte de dialogue permet de choisir le nom et l'emplacement du fichier.
 
-## Export Excel
+## Mots-clés
 
-Les exports (liste de personnes, carnet de suivi, rapports) produisent des `.xlsx`.
-Dans l'application Electron, une boîte **Enregistrer l’export ACSF** permet de choisir
-le dossier et le nom du fichier. En mode `npm run dev` (navigateur), le téléchargement
-utilise le comportement standard du navigateur.
-
-## Rendez-vous
-
-Les règles de proposition et de validation des rendez-vous (décision côté client ou côté
-agence, APK client, validation directe par l'administrateur) sont décrites dans
-[REGLES-RDV.md](REGLES-RDV.md).
-
-## Offres
-
-Le catalogue des prestations de l'agence (champs, catégories, statuts et comportement de la
-liste) est décrit dans [OFFRES.md](OFFRES.md).
-
-## Rapports
-
-La différence entre le Tableau de bord et les Rapports, les types de rapports et leurs
-filtres sont décrits dans [RAPPORTS.md](RAPPORTS.md).
+ACSF, suivi social, accompagnement, gestion de dossiers, application desktop, logiciel hors ligne, SQLite, case management, social support, offline desktop app, seguimiento social, acompanhamento social.
